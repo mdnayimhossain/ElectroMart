@@ -4,11 +4,12 @@ import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ShieldCheck, Truck, Headphones, Sparkles, Laptop, Smartphone, AudioLines, Watch, Gamepad2 } from "lucide-react";
 import API from "../services/api";
 import ProductCard from "../components/ProductCard";
+import { DEMO_PRODUCTS } from "../data/products";
 
 const categories=[["Smartphones",Smartphone],["Laptops",Laptop],["Audio",AudioLines],["Wearables",Watch],["Accessories",Gamepad2]];
 export default function Home(){
  const [products,setProducts]=useState([]); const [loading,setLoading]=useState(true);
- useEffect(()=>{API.get("/products?featured=true").then(r=>setProducts(r.data)).catch(()=>{}).finally(()=>setLoading(false));},[]);
+ useEffect(()=>{API.get("/products?featured=true").then(r=>setProducts(r.data?.length?r.data:DEMO_PRODUCTS.filter(p=>p.featured))).catch(()=>setProducts(DEMO_PRODUCTS.filter(p=>p.featured))).finally(()=>setLoading(false));},[]);
  return <main>
   <section className="relative isolate overflow-hidden"><div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_25%,#164b6b55,transparent_45%),radial-gradient(ellipse_at_15%_90%,#3730a355,transparent_40%)]"/><div className="container-x grid min-h-[590px] items-center gap-8 py-16 lg:grid-cols-[1.05fr_.95fr]">
    <motion.div initial={{opacity:0,x:-25}} animate={{opacity:1,x:0}} transition={{duration:.7}}><span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[.18em] text-cyan-200"><Sparkles size={14}/> The future, delivered</span><h1 className="display mt-6 max-w-2xl text-5xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl xl:text-7xl">Upgrade your world with <span className="gradient-text">better tech.</span></h1><p className="mt-6 max-w-lg text-base leading-8 text-slate-400">Discover carefully selected electronics, everyday essentials and next-level gear — all in one place.</p><div className="mt-8 flex flex-wrap gap-3"><Link to="/products" className="btn-primary inline-flex items-center gap-2 rounded-xl px-6 py-3.5">Explore collection <ArrowRight size={18}/></Link><a href="#categories" className="rounded-xl border border-white/15 px-6 py-3.5 text-sm font-bold hover:border-cyan-300">Browse categories</a></div><div className="mt-10 flex flex-wrap gap-7 text-xs text-slate-400"><span className="flex items-center gap-2"><ShieldCheck className="text-cyan-300" size={17}/> Quality picks</span><span className="flex items-center gap-2"><Truck className="text-cyan-300" size={17}/> Nationwide delivery</span><span className="flex items-center gap-2"><Headphones className="text-cyan-300" size={17}/> Helpful support</span></div></motion.div>
