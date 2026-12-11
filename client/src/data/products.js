@@ -186,9 +186,14 @@ const BRAND_TEMPLATES = [
 ];
 
 const VARIANTS = ["Black", "Silver", "Titanium", "Midnight", "Starlight", "Space Gray", "Blue", "Pro Edition"];
+const COLOR_SETS = [
+  ["Midnight Black", "Silver", "Titanium"],
+  ["Space Gray", "Starlight", "Ocean Blue"],
+  ["Graphite", "Pearl White", "Cobalt"],
+];
 
 export const DEMO_PRODUCTS = [
-  ...BASE_PRODUCTS,
+  ...BASE_PRODUCTS.map((p, i) => ({ ...p, colors: p.colors || COLOR_SETS[i % COLOR_SETS.length] })),
   ...Array.from({ length: 5000 - BASE_PRODUCTS.length }, (_, idx) => {
     const tpl = BRAND_TEMPLATES[idx % BRAND_TEMPLATES.length];
     const variant = VARIANTS[idx % VARIANTS.length];
@@ -204,6 +209,7 @@ export const DEMO_PRODUCTS = [
       price,
       compareAtPrice: Math.round(price * 1.12),
       image: tpl.image,
+      colors: COLOR_SETS[idx % COLOR_SETS.length],
       stock: 5 + (idx % 35),
       featured: false,
       rating: Number((4.6 + (idx % 5) * 0.1).toFixed(1)),
