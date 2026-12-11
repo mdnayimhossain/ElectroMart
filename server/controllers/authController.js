@@ -1,0 +1,43 @@
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+import User from "../models/User.js";
+import { asyncHandler } from "../utils/asyncHandler.js";
+
+const makeToken = (user) => jwt.sign(
+  { id: user._id.toString(), role: user.role, name: user.name, email: user.email },
+  process.env.JWT_SECRET,
+  { expiresIn: process.env.JWT_EXPIRES_IN || "7d" }
+);
+
+const safeUser = (user) => ({
+  id: user._id, name: user.name, email: user.email, role: user.role
+});
+
+export const register = asyncHandler(async (req, res) => {
+  const { name, email, password } = req.body;
+  if (!name?.trim() || !email?.trim() || !password || password.length < 8) {
+    return res.status(400).json({ message: "Name, email and password (8+ characters) are required." });
+  }
+  const exists = await User.findOne({ email: email.toLowerCase() });
+  if (exists) return res.status(409).json({ message: "An account with this email already exists." });
+  const user = await User.create({
+    name: name.trim(), email: email.toLowerCase().trim(),
+    password: await bcrypt.hash(password, 12)
+  });
+  res.status(201).json({ token: makeToken(user), user: safeUser(user) });
+});
+
+export const login = asyncHandler(async (req, res) => {
+  const { email, password } = req.body;
+  const user = await User.findOne({ email: email?.toLowerCase().trim() }).select("+password");
+  if (!user || !(await bcrypt.compare(password || "", user.password))) {
+    return res.status(401).json({ message: "Invalid email or password." });
+  }
+  res.json({ token: makeToken(user), user: safeUser(user) });
+});
+
+export const me = asyncHandler(async (req, res) => {
+  const user = await User.findById(req.user.id);
+  if (!user) return res.status(404).json({ message: "Account not found." });
+  res.json({ user: safeUser(user) });
+});
