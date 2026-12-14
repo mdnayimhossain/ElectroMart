@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
-:root { font-family: "DM Sans", sans-serif; color: #eaf1fb; background: #07111f; font-synthesis: none; }
+:root { font-family: "Times New Roman", Times, serif; color: #eaf1fb; background: #07111f; font-synthesis: none; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; background: #07111f; }
-h1,h2,h3,h4,.display { font-family: "Manrope", sans-serif; }
+body { margin: 0; min-width: 320px; background: #07111f; font-family: "Times New Roman", Times, serif; }
+h1,h2,h3,h4,.display { font-family: "Times New Roman", Times, serif; }
 button,a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 ::selection { background: #28c7ef55; }
